@@ -53,14 +53,13 @@ a:hover, button:hover { color: #103878; text-decoration: underline; text-decorat
 .contacts .github { fill: currentColor; stroke: none }
 html[lang="en"] a[hreflang="en"], html[lang="zh-CN"] a[hreflang="zh-CN"] { color: var(--accent); font-weight: 650 }
 .intro { padding: 60px 0 62px }
-.bio .en { max-width: 52rem }
 h1, h2, h3 { color: var(--ink); font-family: var(--serif); font-weight: 500 }
 h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 21px; margin-left: -3px; line-height: 1.04 }
 h1 [lang="en"] { font-size: clamp(51px, 5.6vw, 76px); letter-spacing: -.052em; font-weight: 470 }
 h1 [lang="zh-CN"] { font: 400 clamp(20px, 1.83vw, 26px) var(--serif); letter-spacing: .06em; color: #57647a; white-space: nowrap }
 .bio p { font-size: clamp(1rem, 1.32vw, 1.055rem); letter-spacing: -.009em; line-height: 1.68; text-wrap: pretty }
 .bio p + p { margin-top: 14px }
-.bio .research { text-wrap: balance }
+.bio .zh .research { text-wrap: balance }
 .bio p strong { font-weight: 600; color: var(--ink) }
 .bio .zh p { line-height: 1.88; letter-spacing: .018em }
 .paper-actions > *, .copy, footer a { display: inline-flex; align-items: center; gap: 7px; font-size: .94rem; font-weight: 550 }
@@ -110,6 +109,9 @@ html[lang="zh-CN"] .studies h3 { font: 550 1.2rem/1.6 var(--sans) }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   a, button { transition: color .18s ease }
+}
+@media screen and (min-width: 901px) {
+  .bio .en p { text-align: justify }
 }
 @media screen and (max-width: 1000px) {
   .wrap { width: 89% }
