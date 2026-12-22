@@ -1,2 +1,1 @@
-# hpx2024.github.io
-Peixin Huang's Homepage
+# [Peixin Huang's Homepage](https://hpx2024.github.io/)
