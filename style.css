@@ -27,6 +27,7 @@
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
+html[lang="en"] { --sans: Inter, Arial, system-ui, sans-serif }
 *, *::before, *::after { box-sizing: border-box }
 html[lang="en"] .zh, html[lang="zh-CN"] .en, [hidden] { display: none !important }
 body, h1, h2, h3, p, ol, ul, pre { margin: 0 }
