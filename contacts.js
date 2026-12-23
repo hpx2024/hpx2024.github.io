@@ -3,7 +3,7 @@
 const profileContacts = {
   cityZh: "新加坡",
   cityEn: "Singapore",
-  email: "",
+  email: "huangpx0503@gmail.com",
   github: "https://github.com/hpx2024",
   scholar: "",
   orcid: "",
