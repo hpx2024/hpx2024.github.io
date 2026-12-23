@@ -62,6 +62,14 @@ h1 [lang="zh-CN"] { font: 400 clamp(20px, 1.83vw, 26px) var(--serif); letter-spa
 .bio .zh .research { text-wrap: balance }
 .bio p strong { font-weight: 600; color: var(--ink) }
 .bio .zh p { line-height: 1.88; letter-spacing: .018em }
+.postscript {
+  display: flex; align-items: center; gap: 14px; margin-top: 22px;
+  color: #414958; font-size: 1rem; line-height: 1.78; letter-spacing: -.006em; text-wrap: pretty;
+}
+.postscript .zh { letter-spacing: .016em }
+.postscript .bird { flex: none; color: #325e96 }
+.postscript .ink { position: relative; white-space: nowrap; color: #315f99; font-weight: 570 }
+.postscript .ink svg { position: absolute; bottom: -5px; left: -3%; width: 106%; height: 7px; color: #87a7d2 }
 .paper-actions > *, .copy, footer a { display: inline-flex; align-items: center; gap: 7px; font-size: .94rem; font-weight: 550 }
 main > section + section { margin-bottom: 67px }
 h2 {
@@ -117,6 +125,10 @@ html[lang="zh-CN"] .studies h3 { font: 550 1.2rem/1.6 var(--sans) }
   .wrap { width: 89% }
   .intro { padding-block: 56px }
 }
+@media screen and (max-width: 880px) {
+  .postscript { align-items: flex-start }
+  .postscript .bird { width: 38px; height: 40px }
+}
 @media screen and (max-width: 800px) {
   .wrap { width: 90% }
   .intro { padding-block: 52px }
@@ -145,6 +157,9 @@ html[lang="zh-CN"] .studies h3 { font: 550 1.2rem/1.6 var(--sans) }
   html[lang="zh-CN"] h1 [lang="zh-CN"] { font-size: clamp(32px, 9vw, 46px) }
   html[lang="zh-CN"] h1 [lang="en"] { font-size: clamp(18px, 5.4vw, 26px) }
   .bio p { font-size: 1rem; line-height: 1.68 }
+  .postscript { gap: 9px; margin-top: 18px; font-size: .97rem }
+  .postscript .zh { line-height: 1.85 }
+  .postscript .bird { width: 33px; height: 34px }
   main > section + section { margin-bottom: 46px }
   h2 { font-size: 1.78rem; gap: 14px }
   html[lang="zh-CN"] h2 { font-size: 1.48rem }
