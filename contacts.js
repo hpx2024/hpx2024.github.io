@@ -12,6 +12,37 @@ const profileContacts = {
 
 (() => {
   const row = document.querySelector('.contacts');
+  function setupEmail(item, value) {
+    const button = item.querySelector('button');
+    const status = item.querySelector('[role="status"]');
+    const manual = document.querySelector('.manual-email');
+    const input = manual.querySelector('input');
+    let timer;
+    button.title = value;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      status.textContent = '';
+      manual.hidden = true;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        input.value = value;
+        manual.hidden = false;
+        input.focus({ preventScroll: true });
+        input.select();
+        try {
+          if (!document.execCommand('copy')) return;
+        } catch {
+          return; // Leave the address selected for manual copying.
+        }
+        manual.hidden = true;
+        button.focus({ preventScroll: true });
+      }
+      status.textContent = document.documentElement.lang === 'zh-CN' ? '已复制' : 'Copied';
+      timer = setTimeout(() => { status.textContent = ''; }, 1800);
+    });
+  }
+
   for (const item of row.querySelectorAll('[data-contact]')) {
     const key = item.dataset.contact;
     if (key === 'location') {
@@ -25,8 +56,7 @@ const profileContacts = {
       if (!value) continue;
       if (key === 'email') {
         if (!/^[^\s@?#]+@[^\s@?#]+$/.test(value)) continue;
-        item.href = 'mailto:' + value;
-        item.title = value;
+        setupEmail(item, value);
       } else {
         try {
           const url = new URL(value);

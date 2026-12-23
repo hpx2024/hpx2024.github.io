@@ -49,7 +49,14 @@ a:hover, button:hover { color: #103878; text-decoration: underline; text-decorat
 .contacts, .contacts > * { display: flex; align-items: center }
 .contacts { flex-wrap: wrap; gap: 5px 23px; margin: -10px 0 25px; font-size: .925rem; font-style: normal; color: var(--muted) }
 .contacts > * { gap: 7px; min-height: 29px; line-height: 1.4 }
-.contacts a { font-weight: 490 }
+.contacts a, .email-copy { font-weight: 490 }
+.contacts [data-contact="email"] { position: relative }
+.email-copy { display: inline-flex; align-items: center; gap: inherit; min-height: inherit }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.email-status { position: absolute; inset: 0; display: grid; place-items: center; color: #24654d; font-weight: 550; pointer-events: none }
+.email-status:not(:empty) { background: white }
+.manual-email { display: block; margin: -12px 0 22px; font-size: .9rem }
+.manual-email input { display: block; width: min(100%, 28ch); margin-top: 4px; font: inherit; padding: 5px 8px }
 .contacts .github { fill: currentColor; stroke: none }
 html[lang="en"] a[hreflang="en"], html[lang="zh-CN"] a[hreflang="zh-CN"] { color: var(--accent); font-weight: 650 }
 .intro { padding: 60px 0 62px }
